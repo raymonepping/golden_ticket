@@ -72,6 +72,15 @@ golden_ticket-specific evidence for each Terraform/Ansible finding is in
   `mode=0400` in the Quadlet `Secret=` line.
 - **OpenLDAP answers "No such object"** to anonymous reads of a protected
   base. Probe the root DSE (`namingContexts`) for readiness.
+- **Red Hat deletes inactive guests server-side.** After about two months off,
+  `subscription-manager identity` fails ("has been deleted", HTTP 410) while
+  the cached certificates still serve content. `register` then refuses
+  because a local profile exists: `clean` first, and only on Red Hat's own
+  answer, never on an unreachable API.
+- **A lab that is off does not age gracefully.** Bootstrap tokens (24 h
+  period) and the console token expire; `make seal-init` and
+  `make bootstrap` re-issue them through their roles, the ux phase renews
+  the console token. `make up` alone only unseals.
 
 ## Vault Enterprise
 

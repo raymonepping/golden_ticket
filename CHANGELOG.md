@@ -43,6 +43,14 @@ Built 2026-10-08 on branch `better-together`, one commit per prompt.
   substrate contract, security model, testing, lessons learned.
 
 ### Fixed
+- Back after 70 days off (2026-12-17): the RHEL baseline asks Red Hat's server
+  (`subscription-manager refresh`) and re-registers a guest deleted
+  server-side (HTTP 410) after `subscription-manager clean`; the DNS repair
+  runs on every baseline, not only for an unregistered guest. Ported from
+  red_pass 0999a03.
+- `tf-run.sh` and `check.sh` re-run `terraform init` when
+  `.terraform/providers` is missing, not only `.terraform` (a disk cleanup
+  left the folders empty and `make up` found no inventory).
 - Vault restart handlers accept "unit not installed yet" (rc 5): found only by
   the from-nothing rebuild in the final gate.
 - A freshly created Keycloak realm is settled in the same run; the OpenLDAP

@@ -52,7 +52,8 @@ seal | platform)
   ;;
 esac
 
-if [[ ! -d "${dir}/.terraform" || "${action}" == "init" ]]; then
+# Check providers, not .terraform: a disk cleanup can leave .terraform empty.
+if [[ ! -d "${dir}/.terraform/providers" || "${action}" == "init" ]]; then
   terraform -chdir="${dir}" init -input=false >/dev/null
 fi
 

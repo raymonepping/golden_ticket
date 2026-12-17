@@ -20,7 +20,7 @@ info "Shell scripts: bash -n + ShellCheck clean"
 terraform fmt -check -recursive "${TF_DIR}" >/dev/null || die "terraform fmt: run 'terraform fmt -recursive terraform'"
 for root in "${TF_DIR}"/*/; do
   root="$(basename "${root}")"
-  [[ -d "${TF_DIR}/${root}/.terraform" ]] || terraform -chdir="${TF_DIR}/${root}" init -input=false -backend=false >/dev/null
+  [[ -d "${TF_DIR}/${root}/.terraform/providers" ]] || terraform -chdir="${TF_DIR}/${root}" init -input=false -backend=false >/dev/null
   terraform -chdir="${TF_DIR}/${root}" validate -no-color >/dev/null || die "terraform validate failed in ${root}"
   if compgen -G "${TF_DIR}/${root}/tests/*.tftest.hcl" >/dev/null; then
     terraform -chdir="${TF_DIR}/${root}" test -no-color >/dev/null || die "terraform test failed in ${root}"
